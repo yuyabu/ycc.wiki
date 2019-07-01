@@ -1,3 +1,4 @@
+```
 $ objdump -D -M intel test2
 
 test2:     file format elf64-x86-64
@@ -783,3 +784,4 @@ Disassembly of section .comment:
   24:	20 37                	and    BYTE PTR [rdi],dh
   26:	2e 34 2e             	cs xor al,0x2e
   29:	30 00                	xor    BYTE PTR [rax],al
+```
