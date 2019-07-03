@@ -7,6 +7,7 @@ wikiは主に読書記録とメモへのリンクに使います
 やったこと
 
 - da(逆アセンブルを手軽に実行するshellscript)を用意した。
+   + https://github.com/yuyabu/ycc/blob/master/tool/da
 - 提示されたソース,test1,test2,test3,test4の逆アセンブルを検証した。
 
 次回は「ステップ1：整数1個をコンパイルする言語の作成」から
