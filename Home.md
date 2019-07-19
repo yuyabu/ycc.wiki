@@ -90,5 +90,59 @@ gitは初日からリポジトリを準備していたので特にgitを設定�
 
 手書きで構文木を書いてコンパイラがパースするときの気持ちを理解するとコードを実装しやすくなる？
 
-次回は「ステップ6：単項プラスと単項マイナス」から
+次回は「ステップ7: 比較演算子」から
+
+# 2019/07/19
+
+また一日あいてしまった。少しずつでいいからなるべく毎日やりたい
+
+
+「ステップ7: 比較演算子」
+
+文法が大きく変わってしまっているので、expr,mul,unary,termを書き換え、equality,relational,addを追加する必要がある
+
+
+old
+
+```
+expr  = mul ("+" mul | "-" mul)*
+mul   = unary ("*" unary | "/" unary)*
+unary = ("+" | "-")? term
+term  = num | "(" expr ")"
+```
+
+new
+
+```
+expr       = equality
+equality   = relational ("==" relational | "!=" relational)*
+relational = add ("<" add | "<=" add | ">" add | ">=" add)*
+add        = mul ("+" mul | "-" mul)*
+mul        = unary ("*" unary | "/" unary)*
+unary      = ("+" | "-")? term
+term       = num | "(" expr ")"
+```
+
+とりあえず、ラッパー関数(new_token_with_len)をつくって、今までの長さが1のトークンは今までどおり、new_tokenでトークナイズし、今回出現した二文字のトークンはラッパーの方で処理する。※いずれリファクタリングしてnew_tokenという名前で一本化する方針。
+
+```
+// 新しいトークンを作成してcurに繋げる
+Token *new_token(TokenKind kind, Token *cur, char *str) {
+  Token *tok = calloc(1, sizeof(Token));
+  tok->kind = kind;
+  tok->str = str;
+  tok->len = 1;
+  cur->next = tok;
+  return tok;
+}
+
+//長さ付きトークンの作成メソッド
+Token *new_token_with_len(TokenKind kind, Token *cur, char *str,int len){
+  Token *tok = new_token(kind,cur,str);
+  tok->len=len;
+  return tok;
+}
+```
+
+次回も「ステップ7: 比較演算子」
 
