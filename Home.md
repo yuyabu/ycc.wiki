@@ -146,3 +146,32 @@ Token *new_token_with_len(TokenKind kind, Token *cur, char *str,int len){
 
 次回も「ステップ7: 比較演算子」
 
+# 2019/07/31
+
+
+「ステップ7: 比較演算子」の実装を進めた
+==と!=を実装した
+
+- 関係演算子の命名は以下のサイトを参考にした。
+https://ja.wikipedia.org/wiki/%E9%96%A2%E4%BF%82%E6%BC%94%E7%AE%97%E5%AD%90
+
+```
+// 抽象構文木のノードの種類
+typedef enum {
+  ND_ADD, // +
+  ND_SUB, // -
+  ND_MUL, // *
+  ND_DIV, // /
+  ND_NUM, // 整数
+  ND_EQU, // ==
+  ND_NEQ, // !=  (node not equal)
+  ND_LSS, // <   (less than)
+  ND_LEQ, // <=  (less equal)
+  ND_GTR, // >   (greater than)
+  ND_GEQ  // >=  (greater equal)
+} NodeKind;
+
+```
+
+
+次回も「ステップ7: 比較演算子」(<=と>=などの実装がメイン)
