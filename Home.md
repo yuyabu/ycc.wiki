@@ -191,3 +191,36 @@ C言語の基本的な構成管理というか、ファイルの分割方法を�
 分割コンパイルの対応
 
 次回は「グローバル変数の宣言と定義」から
+
+# 2019-08-06
+
+ローカル変数
+
+文法の変更
+
+old
+
+```
+expr       = equality
+equality   = relational ("==" relational | "!=" relational)*
+relational = add ("<" add | "<=" add | ">" add | ">=" add)*
+add        = mul ("+" mul | "-" mul)*
+mul        = unary ("*" unary | "/" unary)*
+unary      = ("+" | "-")? term
+term       = num | "(" expr ")"
+```
+
+new
+
+```
+program    = stmt*
+stmt       = expr ";"
+expr       = assign
+assign     = equality ("=" assign)?
+equality   = relational ("==" relational | "!=" relational)*
+relational = add ("<" add | "<=" add | ">" add | ">=" add)*
+add        = mul ("+" mul | "-" mul)*
+mul        = unary ("*" unary | "/" unary)*
+unary      = ("+" | "-")? term
+term       = num | ident | "(" expr ")"
+```
