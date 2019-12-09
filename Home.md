@@ -244,3 +244,7 @@ term       = num | ident | "(" expr ")"
 <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">Cでプログラミングしてる人はprint文デバッグ捨ててgdb覚えた方が絶対いいです。もちろんgdb使えない場所ではprint文デバッグしますが、難しいからgdb使わないというのは損な気がします。バグ見つけるスピードがダンチです <a href="https://t.co/OmG97NIkoc">pic.twitter.com/OmG97NIkoc</a></p>&mdash; yuyabu@ネスペ10/20 (@yuyabu2) <a href="https://twitter.com/yuyabu2/status/1160878892694904832?ref_src=twsrc%5Etfw">August 12, 2019</a></blockquote> 
 
 次回は「ステップ12: 制御構文を足す」から
+
+# 2019-12-09
+
+久々にコンパイラ｡最近cmakeを学習しているのでMakefileを参考にcmakeに書き換えてみた｡
